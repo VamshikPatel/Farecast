@@ -1,15 +1,20 @@
 """Central configuration: paths, dataset, features and monitoring thresholds."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+IS_VERCEL = bool(os.environ.get("VERCEL"))
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 MODEL_DIR = ROOT / "models"
 REPORT_DIR = ROOT / "reports"
-LOG_DIR = ROOT / "logs"
+LOG_DIR = Path("/tmp/farecast/logs") if IS_VERCEL else ROOT / "logs"
 
 for d in (DATA_DIR, RAW_DIR, MODEL_DIR, REPORT_DIR, LOG_DIR):
-    d.mkdir(exist_ok=True)
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
 
 MODEL_PATH = MODEL_DIR / "model.joblib"          # current production model
 PREDICTION_LOG = LOG_DIR / "predictions.csv"      # every API prediction is appended here

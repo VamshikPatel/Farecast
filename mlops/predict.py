@@ -58,14 +58,18 @@ def predict_records(records: list[dict], log: bool = True) -> list[dict]:
 
 
 def _log(records, results):
-    new_file = not PREDICTION_LOG.exists()
-    with open(PREDICTION_LOG, "a", newline="") as fh:
-        w = csv.writer(fh)
-        if new_file:
-            w.writerow(["timestamp", *FEATURES, "predicted_price", "model_version"])
-        ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        for rec, res in zip(records, results):
-            w.writerow([ts, *[rec[f] for f in FEATURES], res["predicted_price"], res["model_version"]])
+    try:
+        PREDICTION_LOG.parent.mkdir(parents=True, exist_ok=True)
+        new_file = not PREDICTION_LOG.exists()
+        with open(PREDICTION_LOG, "a", newline="") as fh:
+            w = csv.writer(fh)
+            if new_file:
+                w.writerow(["timestamp", *FEATURES, "predicted_price", "model_version"])
+            ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            for rec, res in zip(records, results):
+                w.writerow([ts, *[rec[f] for f in FEATURES], res["predicted_price"], res["model_version"]])
+    except OSError:
+        pass
 
 
 SAMPLE_FLIGHTS = [
