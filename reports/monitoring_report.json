@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-10T16:12:47+00:00",
+  "model": {
+    "name": "hist_gradient_boosting",
+    "version": "1.0.0",
+    "trained_at": "2026-12-10T16:12:46+00:00"
+  },
+  "thresholds": {
+    "max_r2_drop": 0.05,
+    "max_mape_increase": 0.05,
+    "psi_warning": 0.1,
+    "psi_alert": 0.25,
+    "min_drifted_features": 1
+  },
+  "baseline_test": {
+    "mae": 1764.78,
+    "rmse": 3356.61,
+    "r2": 0.9781,
+    "mape": 0.1078,
+    "mean_price": 20919.8,
+    "n_samples": 41712
+  },
+  "batches": {
+    "new_batch_1": {
+      "label": "Batch 1 \u2013 normal bookings",
+      "metrics": {
+        "mae": 1803.18,
+        "rmse": 3442.51,
+        "r2": 0.9773,
+        "mape": 0.1083,
+        "mean_price": 21074.4,
+        "n_samples": 5000
+      },
+      "drift": {
+        "psi": {
+          "duration": 0.0032,
+          "days_left": 0.0035,
+          "airline": 0.0005,
+          "source_city": 0.0006,
+          "destination_city": 0.0006,
+          "departure_time": 0.0007,
+          "arrival_time": 0.0006,
+          "stops": 0.0011,
+          "class": 0.0002
+        },
+        "features_alert": [],
+        "features_warning": [],
+        "drift_detected": false
+      },
+      "decision": {
+        "status": "OK",
+        "retrain_required": false,
+        "reasons": [
+          "Performance within tolerance and no significant drift"
+        ],
+        "r2_drop": 0.0008,
+        "mape_increase": 0.0005,
+        "mae_increase_pct": 0.0218
+      }
+    },
+    "new_batch_2": {
+      "label": "Batch 2 \u2013 last-minute bookings",
+      "metrics": {
+        "mae": 2935.64,
+        "rmse": 4872.58,
+        "r2": 0.9553,
+        "mape": 0.1331,
+        "mean_price": 26281.86,
+        "n_samples": 5000
+      },
+      "drift": {
+        "psi": {
+          "duration": 0.0227,
+          "days_left": 7.0783,
+          "airline": 0.044,
+          "source_city": 0.0014,
+          "destination_city": 0.0015,
+          "departure_time": 0.009,
+          "arrival_time": 0.0173,
+          "stops": 0.0001,
+          "class": 0.0025
+        },
+        "features_alert": [
+          "days_left"
+        ],
+        "features_warning": [],
+        "drift_detected": true
+      },
+      "decision": {
+        "status": "WARNING",
+        "retrain_required": false,
+        "reasons": [
+          "Input drift in days_left (PSI > 0.25); accuracy still within limits \u2013 monitor closely"
+        ],
+        "r2_drop": 0.0228,
+        "mape_increase": 0.0253,
+        "mae_increase_pct": 0.6635
+      }
+    },
+    "new_batch_3": {
+      "label": "Batch 3 \u2013 after fare hike",
+      "metrics": {
+        "mae": 5098.77,
+        "rmse": 8554.93,
+        "r2": 0.9067,
+        "mape": 0.1883,
+        "mean_price": 25364.13,
+        "n_samples": 5000
+      },
+      "drift": {
+        "psi": {
+          "duration": 0.0019,
+          "days_left": 0.0036,
+          "airline": 0.0013,
+          "source_city": 0.0008,
+          "destination_city": 0.0011,
+          "departure_time": 0.0004,
+          "arrival_time": 0.001,
+          "stops": 0.0008,
+          "class": 0.0002
+        },
+        "features_alert": [],
+        "features_warning": [],
+        "drift_detected": false
+      },
+      "decision": {
+        "status": "RETRAIN",
+        "retrain_required": true,
+        "reasons": [
+          "R\u00b2 fell by 0.071 (limit 0.05)",
+          "MAPE rose by 8.0% points (limit 5%)"
+        ],
+        "r2_drop": 0.0714,
+        "mape_increase": 0.0805,
+        "mae_increase_pct": 1.8892
+      }
+    }
+  },
+  "overall_status": "RETRAIN"
+}

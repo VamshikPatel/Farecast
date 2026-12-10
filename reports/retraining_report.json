@@ -1,0 +1,47 @@
+{
+  "retrained": true,
+  "triggered_by": [
+    "new_batch_3"
+  ],
+  "holdout_rows": 2500,
+  "old_model": {
+    "version": "1.0.0",
+    "metrics_on_new_data": {
+      "mae": 5144.5,
+      "rmse": 8499.59,
+      "r2": 0.9093,
+      "mape": 0.1876,
+      "mean_price": 25914.45,
+      "n_samples": 2500
+    }
+  },
+  "new_model": {
+    "version": "1.1.0",
+    "metrics_on_new_data": {
+      "mae": 3665.19,
+      "rmse": 6647.11,
+      "r2": 0.9445,
+      "mape": 0.1537,
+      "mean_price": 25914.45,
+      "n_samples": 2500
+    },
+    "metrics_on_original_test": {
+      "mae": 3531.09,
+      "rmse": 5905.55,
+      "r2": 0.9322,
+      "mape": 0.21,
+      "mean_price": 20919.8,
+      "n_samples": 41712
+    }
+  },
+  "reference_test_metrics": {
+    "mae": 1764.78,
+    "rmse": 3356.61,
+    "r2": 0.9781,
+    "mape": 0.1078,
+    "mean_price": 20919.8,
+    "n_samples": 41712
+  },
+  "promoted": false,
+  "decision_reason": "new model is 10.2% points worse on the original test set (limit 5%): it has forgotten the original data"
+}

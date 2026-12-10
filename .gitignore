@@ -1,7 +1,5 @@
 data/*.csv
 data/raw/*
-models/
 logs/
-reports/
 __pycache__/
 .venv/
